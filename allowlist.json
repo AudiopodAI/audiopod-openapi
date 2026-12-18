@@ -1,0 +1,383 @@
+{
+  "_comment": [
+    "The only paths and methods published in openapi.json. scripts/build.py keeps exactly these.",
+    "Derived 2026-12-19 from the public SDKs: every endpoint string the Python SDK (audiopod/**) and the Node SDK (src/**) send a request to,",
+    "with the path prefixes (/api/v1/audiobook, /api/v1/podcast, /api/v1/reader, /api/v1/music/v3) expanded, the music task variable",
+    "expanded to its five values (text2music, prompt2instrumental, lyric2vocals, text2rap, text2samples), and each call matched to the",
+    "live spec path template and HTTP method. The union of both SDKs is kept. The streaming transcription endpoint is a WebSocket and is not in the spec.",
+    "To add an endpoint: add it to an SDK first, then here, then rerun scripts/build.py and scripts/scan.py."
+  ],
+  "paths": {
+    "/api/v1/api-wallet/balance": [
+      "get"
+    ],
+    "/api/v1/api-wallet/check-balance": [
+      "post"
+    ],
+    "/api/v1/api-wallet/estimate": [
+      "post"
+    ],
+    "/api/v1/api-wallet/pricing": [
+      "get"
+    ],
+    "/api/v1/api-wallet/service-types": [
+      "get"
+    ],
+    "/api/v1/api-wallet/topup/checkout": [
+      "post"
+    ],
+    "/api/v1/api-wallet/topup/payment-intent": [
+      "post"
+    ],
+    "/api/v1/api-wallet/topups": [
+      "get"
+    ],
+    "/api/v1/api-wallet/usage": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects": [
+      "get",
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}": [
+      "delete",
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/chapters": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/chapters/{chapter_id}": [
+      "get",
+      "put"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/chapters/{chapter_id}/paragraphs": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/cost": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/cost-estimate": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/direction/auto": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/direction/auto/latest": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/direction/auto/{job_id}/status": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/export": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/export/{job_id}/download": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/export/{job_id}/status": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/manuscript/generate": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/manuscript/parse": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/manuscript/paste": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/manuscript/upload": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/narration/batch": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/narration/cancel": [
+      "post"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/narration/progress": [
+      "get"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/paragraphs/{paragraph_id}": [
+      "get",
+      "put"
+    ],
+    "/api/v1/audiobook/projects/{project_id}/paragraphs/{paragraph_id}/narrate": [
+      "post"
+    ],
+    "/api/v1/audiobook/voices/available": [
+      "get"
+    ],
+    "/api/v1/audiobook/voices/languages": [
+      "get"
+    ],
+    "/api/v1/auth/me": [
+      "get"
+    ],
+    "/api/v1/credits": [
+      "get"
+    ],
+    "/api/v1/credits/multipliers": [
+      "get"
+    ],
+    "/api/v1/credits/usage": [
+      "get"
+    ],
+    "/api/v1/denoiser/denoise": [
+      "post"
+    ],
+    "/api/v1/denoiser/jobs": [
+      "get"
+    ],
+    "/api/v1/denoiser/jobs/{job_id}": [
+      "delete",
+      "get"
+    ],
+    "/api/v1/midi/convert": [
+      "post"
+    ],
+    "/api/v1/midi/convert/from-stems/{stem_job_id}": [
+      "post"
+    ],
+    "/api/v1/midi/jobs": [
+      "get"
+    ],
+    "/api/v1/midi/jobs/{job_id}": [
+      "delete"
+    ],
+    "/api/v1/midi/status/{job_id}": [
+      "get"
+    ],
+    "/api/v1/music/analyze": [
+      "post"
+    ],
+    "/api/v1/music/cover": [
+      "post"
+    ],
+    "/api/v1/music/extract-stem": [
+      "post"
+    ],
+    "/api/v1/music/jobs": [
+      "get"
+    ],
+    "/api/v1/music/jobs/{job_id}": [
+      "delete"
+    ],
+    "/api/v1/music/jobs/{job_id}/status": [
+      "get"
+    ],
+    "/api/v1/music/lyric2vocals": [
+      "post"
+    ],
+    "/api/v1/music/presets": [
+      "get"
+    ],
+    "/api/v1/music/prompt2instrumental": [
+      "post"
+    ],
+    "/api/v1/music/reference": [
+      "post"
+    ],
+    "/api/v1/music/simple": [
+      "post"
+    ],
+    "/api/v1/music/text2music": [
+      "post"
+    ],
+    "/api/v1/music/text2rap": [
+      "post"
+    ],
+    "/api/v1/music/text2samples": [
+      "post"
+    ],
+    "/api/v1/music/v3/availability": [
+      "get"
+    ],
+    "/api/v1/music/v3/edit": [
+      "post"
+    ],
+    "/api/v1/music/v3/generate": [
+      "post"
+    ],
+    "/api/v1/music/v3/jobs": [
+      "get"
+    ],
+    "/api/v1/music/v3/jobs/{job_id}": [
+      "get"
+    ],
+    "/api/v1/music/v3/jobs/{job_id}/score": [
+      "get"
+    ],
+    "/api/v1/music/v3/plan": [
+      "post"
+    ],
+    "/api/v1/music/v3/revise": [
+      "post"
+    ],
+    "/api/v1/podcast/dashboard": [
+      "get"
+    ],
+    "/api/v1/podcast/episode-profiles": [
+      "get",
+      "post"
+    ],
+    "/api/v1/podcast/episode-profiles/{profile_id}": [
+      "delete",
+      "put"
+    ],
+    "/api/v1/podcast/feed": [
+      "post"
+    ],
+    "/api/v1/podcast/projects": [
+      "get",
+      "post"
+    ],
+    "/api/v1/podcast/projects/{project_id}": [
+      "delete",
+      "get",
+      "put"
+    ],
+    "/api/v1/podcast/projects/{project_id}/audio/estimate": [
+      "get"
+    ],
+    "/api/v1/podcast/projects/{project_id}/audio/generate": [
+      "post"
+    ],
+    "/api/v1/podcast/projects/{project_id}/dialogue/regenerate": [
+      "post"
+    ],
+    "/api/v1/podcast/projects/{project_id}/outline": [
+      "put"
+    ],
+    "/api/v1/podcast/projects/{project_id}/outline/generate": [
+      "post"
+    ],
+    "/api/v1/podcast/projects/{project_id}/progress": [
+      "get"
+    ],
+    "/api/v1/podcast/projects/{project_id}/sources": [
+      "get",
+      "post"
+    ],
+    "/api/v1/podcast/projects/{project_id}/sources/{source_id}": [
+      "delete"
+    ],
+    "/api/v1/podcast/projects/{project_id}/speakers/{speaker_id}": [
+      "put"
+    ],
+    "/api/v1/podcast/projects/{project_id}/transcript": [
+      "put"
+    ],
+    "/api/v1/podcast/projects/{project_id}/transcript/generate": [
+      "post"
+    ],
+    "/api/v1/podcast/speaker-profiles": [
+      "get",
+      "post"
+    ],
+    "/api/v1/podcast/speaker-profiles/{profile_id}": [
+      "delete",
+      "put"
+    ],
+    "/api/v1/podcast/voices/presets": [
+      "get"
+    ],
+    "/api/v1/reader/": [
+      "get"
+    ],
+    "/api/v1/reader/estimate": [
+      "post"
+    ],
+    "/api/v1/reader/generate": [
+      "post"
+    ],
+    "/api/v1/reader/public/{job_id}": [
+      "get"
+    ],
+    "/api/v1/reader/{job_id}": [
+      "delete",
+      "get"
+    ],
+    "/api/v1/speaker/diarize": [
+      "post"
+    ],
+    "/api/v1/speaker/extract": [
+      "post"
+    ],
+    "/api/v1/speaker/jobs": [
+      "get"
+    ],
+    "/api/v1/speaker/jobs/{job_id}": [
+      "delete",
+      "get"
+    ],
+    "/api/v1/stem-extraction/api/extract": [
+      "post"
+    ],
+    "/api/v1/stem-extraction/catalog": [
+      "get"
+    ],
+    "/api/v1/stem-extraction/extract": [
+      "post"
+    ],
+    "/api/v1/stem-extraction/extract/advanced": [
+      "post"
+    ],
+    "/api/v1/stem-extraction/jobs": [
+      "get"
+    ],
+    "/api/v1/stem-extraction/jobs/{job_id}": [
+      "delete"
+    ],
+    "/api/v1/stem-extraction/modes": [
+      "get"
+    ],
+    "/api/v1/stem-extraction/packages/available": [
+      "get"
+    ],
+    "/api/v1/stem-extraction/status/{job_id}": [
+      "get"
+    ],
+    "/api/v1/transcription/jobs": [
+      "get"
+    ],
+    "/api/v1/transcription/jobs/{job_id}": [
+      "delete",
+      "get"
+    ],
+    "/api/v1/transcription/jobs/{job_id}/transcript": [
+      "get"
+    ],
+    "/api/v1/transcription/transcribe": [
+      "post"
+    ],
+    "/api/v1/transcription/transcribe-upload": [
+      "post"
+    ],
+    "/api/v1/voice/design": [
+      "post"
+    ],
+    "/api/v1/voice/design/publish": [
+      "post"
+    ],
+    "/api/v1/voice/tts-engines": [
+      "get"
+    ],
+    "/api/v1/voice/tts-jobs/{job_id}/status": [
+      "get"
+    ],
+    "/api/v1/voice/voice-profiles": [
+      "get",
+      "post"
+    ],
+    "/api/v1/voice/voices/{voice_identifier}/generate": [
+      "post"
+    ],
+    "/api/v1/voice/voices/{voice_id}": [
+      "delete"
+    ],
+    "/api/v1/voice/voices/{voice_id}/status": [
+      "get"
+    ]
+  }
+}
